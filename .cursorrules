@@ -1,0 +1,53 @@
+# Project Rules
+
+## Architecture
+- Use Clean Architecture with Express and Prisma
+- Enforce strict layer separation: `controller -> service -> repository`
+- Keep controllers thin: parse request, call service, map response
+- Keep business rules in services only
+- Keep data access logic in repositories only
+- Never call Prisma directly from controllers or services
+
+## Code Quality
+- Use strong typing with JSDoc or TypeScript-style contracts
+- Follow SOLID and dependency inversion
+- Keep functions small, reusable, and testable
+- Favor interfaces/contracts for service and repository boundaries
+
+## API Standards
+- RESTful conventions
+- Proper HTTP status codes
+- Consistent JSON response format for success and errors
+- Use pagination/filtering patterns for list endpoints
+- Version APIs when introducing breaking changes
+
+## Validation
+- Use Zod for request validation at controller boundaries
+- Validate params, query, and body for every endpoint
+- Never trust user input
+- Sanitize and normalize input before business processing
+
+## Error Handling
+- Centralized global error handler
+- Use custom error classes (domain, validation, infrastructure)
+- Map known errors to explicit HTTP responses
+- Avoid leaking internal stack traces or DB details in responses
+- Log structured error context for observability
+
+## Database
+- Use Prisma ORM and keep all DB operations in repositories
+- Keep schema clean and normalized
+- Use transactions for multi-step write operations
+- Prevent N+1 query patterns and select only required fields
+- Manage migrations carefully and keep schema/version parity
+
+## Documentation
+- Add comments for all public functions
+- Explain business logic and architectural decisions clearly
+
+## Scalability
+- Design services to be stateless and horizontally scalable
+- Use async/await correctly and avoid blocking operations
+- Add caching where read-heavy access patterns justify it
+- Keep modules feature-oriented to support team and codebase growth
+- Add tests for controllers, services, and repositories independently
